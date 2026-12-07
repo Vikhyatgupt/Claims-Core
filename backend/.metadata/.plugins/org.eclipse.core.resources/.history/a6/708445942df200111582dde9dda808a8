@@ -1,0 +1,22 @@
+INSERT INTO companies (name) VALUES ('Acme Insurance'), ('Globex Assurance')
+ON CONFLICT (name) DO NOTHING;
+
+INSERT INTO users (username, password_hash, full_name, enabled, company_id)
+SELECT 'testuser', '$2b$10$JZaVZ72ecp8cd3Re6CHh1erCNqEFHtcFmenlDXFtKK.9Y2ioFX9BS', 'Test User', TRUE, c.id
+FROM companies c WHERE c.name = 'Acme Insurance'
+ON CONFLICT (username) DO NOTHING;
+
+INSERT INTO users (username, password_hash, full_name, enabled, company_id)
+SELECT 'otheruser', '$2b$10$JyO6S74fgcb90RxcRGwHiOZD7XP8sZ0MMLtBA8EtLJ8ASL1U9JlLW', 'Other User', TRUE, c.id
+FROM companies c WHERE c.name = 'Globex Assurance'
+ON CONFLICT (username) DO NOTHING;
+
+INSERT INTO claims (claim_number, company_id, title, description, claimant_name, amount, status)
+SELECT 'GLX-0001', c.id, 'Windscreen damage', 'Cracked windscreen after hailstorm', 'Ravi Kumar', 12500.00, 'SUBMITTED'
+FROM companies c WHERE c.name = 'Globex Assurance'
+ON CONFLICT (claim_number) DO NOTHING;
+
+INSERT INTO claims (claim_number, company_id, title, description, claimant_name, amount, status)
+SELECT 'GLX-0002', c.id, 'Water damage', 'Pipe burst in kitchen', 'Anita Sharma', 48000.50, 'UNDER_REVIEW'
+FROM companies c WHERE c.name = 'Globex Assurance'
+ON CONFLICT (claim_number) DO NOTHING;
