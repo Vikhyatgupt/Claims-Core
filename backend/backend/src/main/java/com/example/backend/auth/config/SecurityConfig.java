@@ -38,11 +38,29 @@ public class SecurityConfig {
                 }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
-                        .requestMatchers("/error").permitAll()
-                        .anyRequest().authenticated())
-                .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/actuator/health/**",
+                                "/actuator/info"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/login",
+                                "/claims",
+                                "/assets/**",
+                                "/favicon.svg",
+                                "/icons.svg",
+                                "/vite.svg"
+                        ).permitAll()
+
+                        .requestMatchers("/api/**").authenticated()
+
+                        .anyRequest().denyAll());
         return http.build();
     }
 

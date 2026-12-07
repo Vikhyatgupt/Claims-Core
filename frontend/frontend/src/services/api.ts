@@ -1,6 +1,10 @@
 import type { Session } from '../types/auth'
 
-const API_URL = String(import.meta.env.VITE_API_URL ?? 'http://localhost:8080').replace(/\/$/, '')
+const API_URL = (
+  import.meta.env.PROD
+    ? ''
+    : (import.meta.env.VITE_API_URL ?? 'http://localhost:8080')
+).replace(/\/$/, '')
 
 export const SESSION_KEY = 'claimflow.session'
 export const UNAUTHORIZED_EVENT = 'claimflow:unauthorized'
