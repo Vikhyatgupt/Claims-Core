@@ -1,6 +1,10 @@
-target/
-.settings/
-.classpath
-.project
-.factorypath
-HELP.md
+
+.git
+.github
+**/node_modules
+**/dist
+**/target
+**/.metadata
+**/.settings
+**/coverage
+**/.env

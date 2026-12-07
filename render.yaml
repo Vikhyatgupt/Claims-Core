@@ -1,52 +1,69 @@
-# Render Blueprint for staging. Create with: Render dashboard > New > Blueprint > pick this repo.
-databases:
-  - name: claimflow-db
-    plan: free
-    databaseName: claimflow
-    user: claimflow
+
+# Claims Core - Single Service Staging Deployment
 
 services:
   - type: web
-    name: claimflow-backend
+    name: claimflow-app
     runtime: docker
     plan: free
-    rootDir: backend/backend
-    dockerfilePath: ./Dockerfile
+
+    # Repository root is required for both frontend and backend
+    rootDir: .
+    dockerfilePath: ./backend/backend/Dockerfile
+    dockerContext: .
+
+    # Health check
     healthCheckPath: /actuator/health
+
     envVars:
+      # Application configuration
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+
+      # Existing Render PostgreSQL database
       - key: DB_HOST
-        fromDatabase: { name: claimflow-db, property: host }
+        fromDatabase:
+          name: claimflow-db
+          property: host
+
       - key: DB_PORT
-        fromDatabase: { name: claimflow-db, property: port }
+        fromDatabase:
+          name: claimflow-db
+          property: port
+
       - key: DB_NAME
-        fromDatabase: { name: claimflow-db, property: database }
+        fromDatabase:
+          name: claimflow-db
+          property: database
+
       - key: DB_USERNAME
-        fromDatabase: { name: claimflow-db, property: user }
+        fromDatabase:
+          name: claimflow-db
+          property: user
+
       - key: DB_PASSWORD
-        fromDatabase: { name: claimflow-db, property: password }
+        fromDatabase:
+          name: claimflow-db
+          property: password
+
+      # JWT security
       - key: JWT_SECRET
         generateValue: true
-      - key: CORS_ALLOWED_ORIGINS
-        sync: false            # set to the frontend URL, e.g. https://claimflow-frontend.onrender.com
+
+      - key: JWT_EXPIRATION_MINUTES
+        value: "60"
+
+      # Flyway production migrations
+      - key: SPRING_FLYWAY_LOCATIONS
+        value: classpath:db/migration
+
+      # Redis is not used in this staging deployment
       - key: REDIS_HEALTH_ENABLED
-        value: "false"         # no Redis on staging yet
+        value: "false"
+
+      # Health and logging
       - key: HEALTH_DETAILS
         value: never
+
       - key: LOG_LEVEL
         value: INFO
-
-  - type: web
-    name: claimflow-frontend
-    runtime: static
-    rootDir: frontend/frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: VITE_API_URL
-        sync: false            # set to the backend URL, e.g. https://claimflow-backend.onrender.com
