@@ -1,0 +1,41 @@
+-- Claims Core: initial schema (companies, users, claims)
+
+CREATE TABLE companies (
+    id          BIGSERIAL PRIMARY KEY,
+    name        VARCHAR(150) NOT NULL,
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT uq_companies_name UNIQUE (name)
+);
+
+CREATE TABLE users (
+    id             BIGSERIAL PRIMARY KEY,
+    username       VARCHAR(100) NOT NULL,
+    password_hash  VARCHAR(100) NOT NULL,
+    full_name      VARCHAR(150) NOT NULL,
+    enabled        BOOLEAN      NOT NULL DEFAULT TRUE,
+    company_id     BIGINT       NOT NULL,
+    created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT uq_users_username UNIQUE (username),
+    CONSTRAINT fk_users_company FOREIGN KEY (company_id) REFERENCES companies (id)
+);
+
+CREATE INDEX idx_users_company_id ON users (company_id);
+
+CREATE TABLE claims (
+    id             BIGSERIAL PRIMARY KEY,
+    claim_number   VARCHAR(50)   NOT NULL,
+    company_id     BIGINT        NOT NULL,
+    title          VARCHAR(200)  NOT NULL,
+    description    VARCHAR(2000),
+    claimant_name  VARCHAR(150)  NOT NULL,
+    amount         NUMERIC(14,2) NOT NULL,
+    status         VARCHAR(30)   NOT NULL DEFAULT 'SUBMITTED',
+    created_at     TIMESTAMPTZ   NOT NULL DEFAULT now(),
+    updated_at     TIMESTAMPTZ   NOT NULL DEFAULT now(),
+    CONSTRAINT uq_claims_claim_number UNIQUE (claim_number),
+    CONSTRAINT fk_claims_company FOREIGN KEY (company_id) REFERENCES companies (id),
+    CONSTRAINT chk_claims_amount CHECK (amount >= 0),
+    CONSTRAINT chk_claims_status CHECK (status IN ('SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'SETTLED'))
+);
+
+CREATE INDEX idx_claims_company_created ON claims (company_id, created_at DESC);

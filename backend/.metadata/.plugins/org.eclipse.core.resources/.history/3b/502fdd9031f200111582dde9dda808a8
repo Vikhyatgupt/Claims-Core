@@ -1,0 +1,7 @@
+package com.example.backend.auth.service;
+
+import com.example.backend.user.entity.Role;
+
+/** The logged-in user as read from the JWT. companyId comes from here, never from the request. */
+public record AuthenticatedUser(Long userId, String username, Long companyId, Role role) {
+}
