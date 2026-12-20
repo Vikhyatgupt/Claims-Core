@@ -158,3 +158,39 @@
 2026-12-15 16:31:03.343: [INFO] BookmarkModelLoaded, ids_reassigned: 0
 2026-12-15 16:31:03.343: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-15 16:31:03.343: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-15 16:59:00.643: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 17:08:20.604: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-16 17:08:20.604: [INFO] Profiles total count: 1
+2026-12-16 17:08:20.604: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-16 17:08:20.604: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-16 17:08:20.604: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 17:08:20.604: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 17:08:20.604: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 17:08:20.604: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 17:42:00.970: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:03:58.949: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-17 06:03:58.949: [INFO] Profiles total count: 1
+2026-12-17 06:03:58.949: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-17 06:03:58.949: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-17 06:03:58.949: [INFO] OnDoneLoading sync enabled: 0
+2026-12-17 06:03:58.949: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-17 06:03:58.949: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-17 06:03:58.949: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:05:15.203: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-17 06:17:12.105: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-17 06:17:12.105: [INFO] Profiles total count: 1
+2026-12-17 06:17:12.105: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-17 06:17:12.105: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-17 06:17:12.105: [INFO] OnDoneLoading sync enabled: 0
+2026-12-17 06:17:12.105: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-17 06:17:12.105: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-17 06:17:12.105: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-18 08:03:41.215: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 05:56:38.531: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-20 05:56:38.531: [INFO] Profiles total count: 1
+2026-12-20 05:56:38.531: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-20 05:56:38.531: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-20 05:56:38.532: [INFO] OnDoneLoading sync enabled: 0
+2026-12-20 05:56:38.532: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-20 05:56:38.532: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-20 05:56:38.532: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
