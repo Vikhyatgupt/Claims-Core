@@ -1,5 +1,0 @@
-package com.example.backend.claim.repository;
-
-public class ClaimRepository {
-
-}

@@ -22,47 +22,48 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService,
-                                            CorsConfigurationSource corsConfigurationSource) throws Exception {
-        http
-                .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfigurationSource))
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .httpBasic(basic -> basic.disable())
-                .formLogin(form -> form.disable())
-                .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, e) -> {
-                    response.setStatus(401);
-                    response.setContentType("application/json");
-                    response.getWriter().write("{\"status\":401,\"error\":\"Unauthorized\"}");
-                }))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+	@Bean
+	SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService,
+	                                        CorsConfigurationSource corsConfigurationSource) throws Exception {
+	    http
+	            .csrf(csrf -> csrf.disable())
+	            .cors(cors -> cors.configurationSource(corsConfigurationSource))
+	            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+	            .httpBasic(basic -> basic.disable())
+	            .formLogin(form -> form.disable())
+	            .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
+	            .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, e) -> {
+	                response.setStatus(401);
+	                response.setContentType("application/json");
+	                response.getWriter().write("{\"status\":401,\"error\":\"Unauthorized\"}");
+	            }))
+	            .authorizeHttpRequests(auth -> auth
+	                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+	                    .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
-                        .requestMatchers(
-                                "/actuator/health",
-                                "/actuator/health/**",
-                                "/actuator/info"
-                        ).permitAll()
+	                    .requestMatchers(
+	                            "/actuator/health",
+	                            "/actuator/health/**",
+	                            "/actuator/info"
+	                    ).permitAll()
 
-                        .requestMatchers(
-                                "/",
-                                "/index.html",
-                                "/login",
-                                "/claims",
-                                "/assets/**",
-                                "/favicon.svg",
-                                "/icons.svg",
-                                "/vite.svg"
-                        ).permitAll()
+	                    .requestMatchers(
+	                            "/",
+	                            "/index.html",
+	                            "/login",
+	                            "/claims",
+	                            "/assets/**",
+	                            "/favicon.svg",
+	                            "/icons.svg",
+	                            "/vite.svg"
+	                    ).permitAll()
 
-                        .requestMatchers("/api/**").authenticated()
+	                    .requestMatchers("/api/**").authenticated()
 
-                        .anyRequest().denyAll());
-        return http.build();
-    }
+	                    .anyRequest().denyAll());
+	    return http.build();
+	}
 
     @Bean
     PasswordEncoder passwordEncoder() {
