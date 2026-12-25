@@ -1,3 +1,5 @@
-2026/12/20-11:26:38.557 5fc4 Reusing MANIFEST D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db/MANIFEST-000001
-2026/12/20-11:26:38.564 5fc4 Recovering log #3
-2026/12/20-11:26:38.565 5fc4 Reusing old log D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db/000003.log 
+2026/12/24-22:49:07.016 59e4 Recovering log #7
+2026/12/24-22:49:07.016 59e4 Level-0 table #9: started
+2026/12/24-22:49:07.016 59e4 Level-0 table #9: 0 bytes OK
+2026/12/24-22:49:07.022 59e4 Delete type=0 #7
+2026/12/24-22:49:07.022 59e4 Delete type=3 #5

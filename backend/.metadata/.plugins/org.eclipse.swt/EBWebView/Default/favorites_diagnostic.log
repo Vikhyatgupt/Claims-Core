@@ -194,3 +194,20 @@
 2026-12-20 05:56:38.532: [INFO] BookmarkModelLoaded, ids_reassigned: 0
 2026-12-20 05:56:38.532: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-20 05:56:38.532: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-24 12:11:05.217: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-24 12:11:05.217: [INFO] Profiles total count: 1
+2026-12-24 12:11:05.217: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-24 12:11:05.217: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-24 12:11:05.217: [INFO] OnDoneLoading sync enabled: 0
+2026-12-24 12:11:05.217: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-24 12:11:05.217: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-24 12:11:05.217: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-24 12:11:15.962: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-24 17:19:06.989: [INFO] CurrentProfilePath: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-24 17:19:06.989: [INFO] Profiles total count: 1
+2026-12-24 17:19:06.989: [INFO] Profile: name=Profile 1 path=D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-12-24 17:19:06.989: [INFO] LastUsedProfileDir: D:\OneDrive\Desktop\Claims Core\backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-24 17:19:06.989: [INFO] OnDoneLoading sync enabled: 0
+2026-12-24 17:19:06.989: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-24 17:19:06.989: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-24 17:19:06.989: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

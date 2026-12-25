@@ -1,0 +1,19 @@
+package com.example.backend.calculation.dto;
+
+public record MemberTerms(long sumInsuredPaise, Long roomLimitPaise, int coPayPercent, long balancePaise) {
+
+    public MemberTerms {
+        if (sumInsuredPaise <= 0) {
+            throw new IllegalArgumentException("Sum insured must be more than zero");
+        }
+        if (roomLimitPaise != null && roomLimitPaise <= 0) {
+            throw new IllegalArgumentException("A rupee room limit must be more than zero");
+        }
+        if (coPayPercent < 0 || coPayPercent > 100) {
+            throw new IllegalArgumentException("Co-pay must be between 0 and 100 per cent");
+        }
+        if (balancePaise < 0) {
+            throw new IllegalArgumentException("Balance of sum insured cannot be negative");
+        }
+    }
+}

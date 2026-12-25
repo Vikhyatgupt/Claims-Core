@@ -1,0 +1,9 @@
+package com.example.backend.calculation.dto;
+
+public enum BillCategory {
+	ROOM, ICU, PROFESSIONAL_FEES, INVESTIGATIONs, PHARMACY, CONSUMABLES, OTHERS;
+	
+	public boolean isRoomRent() {
+		return this == ROOM || this == ICU;
+	}
+}

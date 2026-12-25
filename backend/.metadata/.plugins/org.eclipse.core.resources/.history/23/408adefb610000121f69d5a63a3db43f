@@ -1,0 +1,5 @@
+package com.example.backend.calculation.service;
+
+public class RoundingRule {
+
+}
